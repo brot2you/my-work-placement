@@ -132,7 +132,7 @@ button{cursor:pointer;border:0;background:none}
 .sh{display:flex;align-items:center;gap:14px;padding:12px 16px}
 .tile{flex:none;width:78px;height:78px;border-radius:20px;display:grid;place-items:center;overflow:hidden}
 .tile img{width:78px;height:78px;object-fit:cover;display:block}
-.tile.st img{width:72px;height:72px;object-fit:contain}
+.tile.stk img{width:72px;height:72px;object-fit:contain}
 .sh h2{font-size:22px;flex:1}
 .sh h2 small{display:block;font:800 14px Nunito,sans-serif;color:var(--muted);margin-top:4px}
 .sh .no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:700 14px Fredoka,sans-serif;margin-right:6px;vertical-align:3px}
@@ -169,11 +169,11 @@ button{cursor:pointer;border:0;background:none}
    .btabs button[aria-pressed=true]{background:var(--ink);color:#fff}
    .chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 14px 14px;max-height:min(440px,calc(100vh - 300px));overflow:auto}
 @media(max-width:940px){.chips{max-height:360px}}
-   .chips.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
+   .chips.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}
    .wc{min-height:42px;border-radius:14px;background:#f6efe2;padding:5px 11px;font-weight:900;font-size:15px;text-align:left;line-height:1.15;transition:transform .12s}
    .wc small{display:block;font-size:12px;color:var(--muted);font-weight:700}
    .wc:hover{transform:translateY(-2px);background:var(--sun)}
-   .pc{background:#fff;border-radius:18px;box-shadow:0 3px 0 var(--sh);padding:6px 4px 8px;text-align:center;font-weight:900;font-size:14px;line-height:1.1;transition:transform .12s}
+   .pc{min-width:0;overflow-wrap:anywhere;hyphens:auto;background:#fff;border-radius:18px;box-shadow:0 3px 0 var(--sh);padding:6px 4px 8px;text-align:center;font-weight:900;font-size:14px;line-height:1.1;transition:transform .12s}
    .pc img{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 4px}
    .pc small{display:block;font-size:11px;color:var(--muted);font-weight:700}
    .pc:hover{transform:translateY(-3px) rotate(-2deg)}
@@ -218,9 +218,10 @@ button{cursor:pointer;border:0;background:none}
 .fam{margin-bottom:8px}
 .fam b{display:inline-block;font:700 14px Fredoka,sans-serif;color:#fff;border-radius:999px;padding:2px 12px;margin-bottom:6px}
 .fam b small{font:800 12px Nunito,sans-serif}
-.fam div{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.fam div{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
 .fc{display:flex;align-items:center;gap:6px;border-radius:16px;padding:4px 8px 4px 4px;font-weight:900;font-size:15px;line-height:1.1;text-align:left;transition:transform .12s}
-.fc img{width:46px;height:46px;object-fit:contain;flex:none}
+.fc img{width:42px;height:42px;object-fit:contain;flex:none}
+.fc span{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .fc small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
 .fc:hover{transform:translateY(-2px)}
 .fc.used{box-shadow:inset 0 0 0 3px var(--ink)}
@@ -249,6 +250,25 @@ button{cursor:pointer;border:0;background:none}
 .w.ed .tag.t{background:var(--sky)}.w.ed .tag.d{background:var(--mint)}.w.ed .tag.id{background:var(--orange)}
 .w.irr .tag{background:var(--pink)}
 .warn{display:inline-block;font-size:13px;font-weight:900;background:var(--pink);color:#fff;border-radius:999px;padding:2px 10px}
+.prac{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:3px dashed var(--dash)}
+.prac .btn{min-height:40px;padding:6px 14px;font-size:14px}
+.prac .btn.on{background:var(--red);color:#fff;box-shadow:0 4px 0 #a5161b;animation:hop 1s infinite}
+.prac .btn[disabled]{opacity:.4;pointer-events:none}
+.st.corr .sent .w{cursor:pointer;outline:2px dashed #e7dcc8;outline-offset:1px}
+.st.corr .sent{background:#fff7ea;border-radius:14px;padding:0 8px}
+.w.mk{background:#ffd0d0!important;box-shadow:inset 0 -3px 0 var(--red)}
+.w.miss{box-shadow:inset 0 -3px 0 var(--orange);background:#ffe9d2}
+.heard{margin-top:8px;font-size:14px;background:#eef6ff;border-radius:12px;padding:6px 10px}
+.heard b{color:var(--blue)}
+.hint{font-size:13px;color:var(--red);font-weight:900;margin-top:6px}
+.asr{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;color:var(--ink);max-width:340px}
+.asr input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.asr small{display:block;font-weight:700;color:var(--muted);font-size:12px}
+.marks{padding:18px;margin-top:22px}
+.marks h3{font-size:22px;color:var(--red)}
+.ml{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mw{background:#ffe3e3;border-radius:999px;padding:6px 6px 6px 14px;display:flex;align-items:center;gap:8px;font-weight:900}
+.mw button{min-height:34px;border-radius:999px;background:#fff;padding:2px 10px;font-size:13px;font-weight:900}
 .tricky{padding:18px;margin-top:26px}
 .tricky h3{font-size:22px;color:var(--blue)}
 .tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}
@@ -264,6 +284,7 @@ button{cursor:pointer;border:0;background:none}
   <label>Accent<select id="accent"><option value="en-GB">British (UK)</option><option value="en-US">American (US)</option></select></label>
   <label>Voix<select id="voiceSel"></select></label>
   <label>Vitesse : <span id="rateV">0.85</span><input type="range" id="rate" min="0.5" max="1.1" step="0.05" value="0.85"></label>
+  <label class="asr"><input type="checkbox" id="asrOn"><span>Vérification automatique<small>Reconnaissance vocale du navigateur : ta voix est envoyée à Google ou Apple. Désactivée par défaut.</small></span></label>
   <button class="btn ink" id="playAll"><img data-img="u-phones" alt="">Écouter tout</button>
   <button class="btn" id="stopAll">Stop</button>
  </div>
@@ -273,6 +294,11 @@ button{cursor:pointer;border:0;background:none}
   <div class="rule card"><img data-img="amazed" alt=""><div><h3>Mots pièges</h3><p>Soulignés en orange. La syllabe en MAJUSCULES porte l'accent : appuie fort dessus.</p></div></div>
  </div>
  <div id="sents"></div>
+ <div class="marks card" id="marksBox">
+  <h3>Mes mots à retravailler</h3>
+  <div class="mini">Enregistre une phrase, compare avec le modèle, puis touche « Corriger » et les mots que tu as mal prononcés. Ils arrivent ici pour que tu les répètes.</div>
+  <div class="ml" id="ml"></div>
+ </div>
  <div class="tricky card" id="trickyBox">
   <h3>Mes mots pièges</h3>
   <div class="mini">Repérés dans ta présentation. Touche un mot pour l'écouter.</div>
@@ -360,7 +386,7 @@ audio{width:100%;margin-top:10px}
 function J(id){return JSON.parse(document.getElementById(id).textContent)}
 var SECTIONS=J('D-sections'),BANKS=J('D-banks'),TRICKY=J('D-tricky'),FEEL=J('D-feel'),IRR=J('D-irr'),IMG=J('D-img');
 var KEY='b2y_workplacement_v1';
-var S={name:'',job:'',secOn:{},frOn:{},vals:{},accent:'en-GB',rate:0.85,voice:'',crit:{}};
+var S={name:'',job:'',secOn:{},frOn:{},vals:{},accent:'en-GB',rate:0.85,voice:'',crit:{},marks:{},asr:false};
 var CRIT=['Je parle assez fort et lentement','Je prononce bien les -ed (/t/ /d/ /ɪd/)','Je respecte l\'accent tonique des mots pièges','Je regarde mon public','Je présente sans lire tout le temps','Je tiens le temps prévu'];
 var LEVELS=[['a','Pas encore','worried'],['b','Presque','u-shrug'],['c','Oui !','confident']];
 var NOT_ED={need:1,bed:1,red:1,hundred:1,seed:1,feed:1,weed:1,indeed:1,shed:1,fed:1,led:1,wed:1,speed:1,bleed:1,breed:1,sled:1,shred:1,naked:1,wicked:1,sacred:1,ahead:1};
@@ -419,7 +445,7 @@ function renderBuild(){
  var h='';
  for(var i=0;i<SECTIONS.length;i++){
   var sc=SECTIONS[i],on=S.secOn[sc.id],isTile=/^u-(cal|planner|celebrate|paddles)$/.test(sc.img);
-  h+='<div class="sec card'+(on?'':' off')+'" id="s-'+sc.id+'" style="animation-delay:'+(i*0.05)+'s"><div class="sh"><span class="tile'+(isTile?'':' st')+'" style="background:'+sc.c+'33">'+img(sc.img)+'</span>'+
+  h+='<div class="sec card'+(on?'':' off')+'" id="s-'+sc.id+'" style="animation-delay:'+(i*0.05)+'s"><div class="sh"><span class="tile'+(isTile?'':' stk')+'" style="background:'+sc.c+'33">'+img(sc.img)+'</span>'+
    '<h2><span class="no" style="background:'+sc.c+'">'+sc.n+'</span>'+esc(sc.title)+'<small>'+esc(sc.q)+'</small></h2>'+
    '<button class="sw" role="switch" aria-checked="'+on+'" data-sec="'+sc.id+'" aria-label="Inclure la partie '+esc(sc.title)+'"></button></div>'+
    '<div class="offmsg">Partie non incluse : active l\'interrupteur pour l\'ajouter.</div>';
@@ -571,7 +597,8 @@ function analyse(word){
  return r;
 }
 var TAGTXT={t:'/t/',d:'/d/',id:'/ɪd/'};
-function coachHTML(text,sid){
+function coachHTML(text,sid,fid){
+ var mk=(fid&&S.marks[fid])||{};
  var h='',re=/[A-Za-z’']+|[^A-Za-z’']+/g,m;
  while((m=re.exec(text))!==null){
   var tok=m[0];
@@ -580,6 +607,7 @@ function coachHTML(text,sid){
    if(a.ed){cls+=' ed';tag='<span class="tag '+a.ed+'">'+TAGTXT[a.ed]+'</span>';tip='-ed se prononce '+TAGTXT[a.ed]+(a.ed==='id'?' : une syllabe en plus.':' : pas de syllabe en plus.')}
    if(a.irr){cls+=' irr';tag='<span class="tag">'+esc(a.irr)+'</span>';tip='Verbe irrégulier : '+a.irr+' → '+tok.toLowerCase()+'.'}
    if(a.tr){cls+=' tr';tip=(tip?tip+' ':'')+a.tr[0]+' /'+a.tr[1]+'/ : '+a.tr[2]}
+   if(mk[m.index]===tok.toLowerCase())cls+=' mk';
    h+='<span class="'+cls+'" data-s="'+sid+'" data-o="'+m.index+'"'+(tip?' data-tip="'+esc(tip)+'"':'')+'>'+tag+esc(tok)+'</span>';
   }else h+=esc(tok);
  }
@@ -589,7 +617,9 @@ function renderSpeak(){
  var a=sentences(),h='',found={},list=[];
  if(!a.length){$('sents').innerHTML='<div class="empty card">'+img('lost')+'Construis d\'abord ta présentation dans l\'étape 1.</div>';$('trickyBox').classList.add('hide');return}
  for(var i=0;i<a.length;i++){
-  h+='<div class="st card" id="st-'+i+'"><div class="pb"><button class="btn ink" data-play="'+i+'" aria-label="Écouter la phrase">▶</button><button class="btn" data-slow="'+i+'" aria-label="Écouter lentement">0.6×</button></div><div><div class="sent">'+coachHTML(a[i].t,i)+'</div>'+(a[i].gaps?'<span class="warn">Phrase à compléter</span>':'')+'</div></div>';
+  var fid=a[i].id,hasRec=!!RECS[fid];
+  h+='<div class="st card" id="st-'+i+'" data-fid="'+fid+'"><div class="pb"><button class="btn ink" data-play="'+i+'" aria-label="Écouter le modèle">▶</button><button class="btn" data-slow="'+i+'" aria-label="Écouter lentement">0.6×</button></div><div><div class="sent">'+coachHTML(a[i].t,i,fid)+'</div>'+(a[i].gaps?'<span class="warn">Phrase à compléter</span>':'')+
+   '<div class="prac"><button class="btn" data-rec="'+i+'">● Je m\'enregistre</button><button class="btn" data-mine="'+i+'"'+(hasRec?'':' disabled')+'>▶ Ma voix</button><button class="btn" data-cmp="'+i+'"'+(hasRec?'':' disabled')+'>Modèle puis moi</button><button class="btn" data-corr="'+i+'">Corriger</button>'+(S.asr&&SR?'<button class="btn sun" data-asr="'+i+'">Vérifier ma phrase</button>':'')+'</div><div id="fb-'+i+'"></div></div></div>';
   var ws=a[i].t.match(/[A-Za-z’']+/g)||[];
   for(var k=0;k<ws.length;k++){var lw=ws[k].toLowerCase();if(TRICKY[lw]&&!found[lw]){found[lw]=1;list.push(lw)}}
  }
@@ -597,7 +627,78 @@ function renderSpeak(){
  var t='';
  for(var j=0;j<list.length;j++){var d=TRICKY[list[j]];t+='<button class="tw" data-say="'+esc(list[j])+'"><b>'+esc(list[j])+'</b><span class="s">'+esc(d[0])+'</span><span class="ipa">/'+esc(d[1])+'/</span><p>'+esc(d[2])+'</p></button>'}
  $('tl').innerHTML=t||'<span class="mini">Aucun mot piège repéré pour l\'instant.</span>';
+ renderMarks();
  $('trickyBox').classList.remove('hide');
+}
+
+
+/* ---------- practice: record, compare, self-correct ---------- */
+var RECS={},micStream=null,curRec=null,SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+function getMic(ok,ko){
+ if(micStream&&micStream.active){ok(micStream);return}
+ var md=navigator.mediaDevices;
+ if(!md||!md.getUserMedia||!window.MediaRecorder){ko('L\'enregistrement n\'est pas disponible sur ce navigateur.');return}
+ md.getUserMedia({audio:true}).then(function(s){micStream=s;ok(s)})['catch'](function(){ko('Micro bloqué : autorise-le dans ton navigateur, ou ouvre l\'appli dans un onglet à part.')});
+}
+function releaseMic(){if(micStream){var t=micStream.getTracks();for(var i=0;i<t.length;i++)t[i].stop();micStream=null}}
+function fbMsg(i,html){var el=$('fb-'+i);if(el)el.innerHTML=html}
+function recSentence(i,btn){
+ var a=sentences();if(!a[i])return;var fid=a[i].id;
+ if(curRec&&curRec.r.state==='recording'){var same=curRec.i===i;curRec.r.stop();if(same)return}
+ if(synth)synth.cancel();
+ getMic(function(s){
+  var chunks=[],r=new MediaRecorder(s);curRec={r:r,i:i,b:btn};
+  r.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  r.onstop=function(){clearTimeout(curRec&&curRec.t);btn.classList.remove('on');btn.textContent='● Je m\'enregistre';
+   if(RECS[fid])try{URL.revokeObjectURL(RECS[fid])}catch(e){}
+   RECS[fid]=URL.createObjectURL(new Blob(chunks,{type:r.mimeType||'audio/webm'}));
+   var card=$('st-'+i);if(card){var d=card.querySelectorAll('[data-mine],[data-cmp]');for(var k=0;k<d.length;k++)d[k].removeAttribute('disabled')}
+   fbMsg(i,'<div class="hint">Enregistré ! Écoute « Modèle puis moi », puis « Corriger » pour marquer tes erreurs.</div>');curRec=null};
+  r.start();btn.classList.add('on');btn.textContent='■ Stop';fbMsg(i,'');
+  curRec.t=setTimeout(function(){if(r.state==='recording')r.stop()},Math.max(6000,a[i].t.split(/\s+/).length*1200));
+ },function(msg){fbMsg(i,'<div class="hint">'+esc(msg)+'</div>')});
+}
+function playMine(i){var a=sentences();if(!a[i]||!RECS[a[i].id])return;try{var au=new Audio(RECS[a[i].id]);au.play()['catch'](function(){})}catch(e){}}
+function toggleMark(w){
+ var card=w.closest('.st'),fid=card.getAttribute('data-fid'),o=w.getAttribute('data-o'),word=w.lastChild?w.lastChild.textContent:w.textContent;
+ if(!S.marks[fid])S.marks[fid]={};
+ if(S.marks[fid][o]){delete S.marks[fid][o];w.classList.remove('mk')}else{S.marks[fid][o]=word.toLowerCase();w.classList.add('mk')}
+ save();renderMarks();
+}
+function renderMarks(){
+ var a=sentences(),h='',seen={},n=0;
+ for(var i=0;i<a.length;i++){var mk=S.marks[a[i].id];if(!mk)continue;
+  for(var o in mk){if(!mk.hasOwnProperty(o))continue;var w=mk[o];if(a[i].t.substr(+o,w.length).toLowerCase()!==w)continue;if(seen[w])continue;seen[w]=1;n++;
+   var an=analyse(w),tip=an.tr?an.tr[0]+' /'+an.tr[1]+'/':(an.ed?'-ed = '+TAGTXT[an.ed]:(an.irr?'irrégulier ('+an.irr+')':''));
+   h+='<span class="mw">'+esc(w)+(tip?' <small class="mini">'+esc(tip)+'</small>':'')+'<button data-mksay="'+esc(w)+'">▶ Écouter</button><button data-mkdel="'+a[i].id+'|'+o+'" aria-label="Retirer">✓ Acquis</button></span>'}}
+ $('ml').innerHTML=h||'<span class="mini">Aucun mot marqué pour l\'instant.</span>';
+}
+function norm(t){return t.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').replace(/^ | $/g,'').split(' ')}
+function checkASR(i,btn){
+ var a=sentences();if(!a[i]||!SR)return;
+ if(synth)synth.cancel();
+ var rec=new SR();rec.lang=S.accent;rec.interimResults=false;rec.maxAlternatives=1;
+ btn.classList.add('on');btn.textContent='Je t\'écoute…';fbMsg(i,'<div class="hint">Lis ta phrase maintenant.</div>');
+ var done=false;
+ rec.onresult=function(e){done=true;var heard=e.results[0][0].transcript;compareASR(i,a[i],heard)};
+ rec.onerror=function(e){fbMsg(i,'<div class="hint">'+(e.error==='not-allowed'?'Micro bloqué.':'Je n\'ai rien entendu, réessaie.')+'</div>')};
+ rec.onend=function(){btn.classList.remove('on');btn.textContent='Vérifier ma phrase';if(!done&&!$('fb-'+i).textContent)fbMsg(i,'<div class="hint">Je n\'ai rien entendu, réessaie.</div>')};
+ try{rec.start()}catch(err){btn.classList.remove('on');btn.textContent='Vérifier ma phrase'}
+}
+var EXP={"i'm":"i am","didn't":"did not","don't":"do not","couldn't":"could not","wouldn't":"would not","can't":"can not","cannot":"can not","it's":"it is","i'd":"i would","that's":"that is","wasn't":"was not","i've":"i have","i'll":"i will","we're":"we are","they're":"they are","isn't":"is not"};
+function expand(w){return (EXP[w]||w).split(' ')}
+function compareASR(i,sent,heard){
+ var tw=[],parts=[],re=/[A-Za-z’'0-9]+/g,m,x,y;
+ while((m=re.exec(sent.t))!==null){var lw=m[0].toLowerCase().replace(/[’]/g,"'"),ex=expand(lw);tw.push({o:m.index,n:ex.length,hit:0});for(x=0;x<ex.length;x++)parts.push({w:ex[x],t:tw.length-1})}
+ var hw=[],h0=norm(heard);for(x=0;x<h0.length;x++)hw=hw.concat(expand(h0[x]));
+ var n=parts.length,k=hw.length,L=[];
+ for(x=0;x<=n;x++){L.push([]);for(y=0;y<=k;y++)L[x].push(0)}
+ for(x=n-1;x>=0;x--)for(y=k-1;y>=0;y--)L[x][y]=parts[x].w===hw[y]?L[x+1][y+1]+1:Math.max(L[x+1][y],L[x][y+1]);
+ x=0;y=0;while(x<n&&y<k){if(parts[x].w===hw[y]){tw[parts[x].t].hit++;x++;y++}else if(L[x+1][y]>=L[x][y+1])x++;else y++}
+ var card=$('st-'+i),miss=0;
+ for(x=0;x<tw.length;x++){var sp=card.querySelector('.w[data-o="'+tw[x].o+'"]');var ok=tw[x].hit===tw[x].n;if(!ok)miss++;if(!sp)continue;sp.classList.toggle('miss',!ok)}
+ var pc=tw.length?Math.round((tw.length-miss)/tw.length*100):0;
+ fbMsg(i,'<div class="heard">J\'ai compris : <b>« '+esc(heard)+' »</b> · '+pc+' % des mots reconnus.'+(miss?' Les mots soulignés en orange n\'ont pas été reconnus : réécoute-les, puis touche « Corriger » pour les ajouter à ta liste.':' Bravo !')+'</div>');
 }
 
 /* ---------- speech ---------- */
@@ -687,6 +788,7 @@ function show(v){
  $('v-build').classList.toggle('hide',v!=='build');$('v-speak').classList.toggle('hide',v!=='speak');$('v-show').classList.toggle('hide',v!=='show');
  $('hero').classList.toggle('hide',v!=='build');
  stopSpeak();
+ if(v!=='speak'){if(curRec&&curRec.r.state==='recording')curRec.r.stop();releaseMic()}
  if(v==='speak')renderSpeak();
  if(v==='show')renderShow();
  try{window.scrollTo(0,0)}catch(e){}
@@ -710,6 +812,14 @@ document.addEventListener('click',function(e){
  if((b=t.closest('[data-say]'))){say(b.getAttribute('data-say'),0.75);return}
  if((b=t.closest('[data-dot]'))){stopSpeak();cur=+b.getAttribute('data-dot');renderShow();return}
  if((b=t.closest('[data-cr]'))){S.crit[b.getAttribute('data-cr')]=b.getAttribute('data-l');save();renderCrit();return}
+ if((b=t.closest('.st.corr .w'))){toggleMark(b);return}
+ if((b=t.closest('[data-rec]'))){recSentence(+b.getAttribute('data-rec'),b);return}
+ if((b=t.closest('[data-mine]'))){playMine(+b.getAttribute('data-mine'));return}
+ if((b=t.closest('[data-cmp]'))){var ci=+b.getAttribute('data-cmp');playSentence(ci,null,function(){setTimeout(function(){playMine(ci)},300)});return}
+ if((b=t.closest('[data-corr]'))){var card=$('st-'+b.getAttribute('data-corr')),on=!card.classList.contains('corr');card.classList.toggle('corr',on);b.textContent=on?'Terminé':'Corriger';$('fb-'+b.getAttribute('data-corr')).innerHTML=on?'<div class="hint">Touche les mots que tu as mal prononcés.</div>':'';return}
+ if((b=t.closest('[data-asr]'))){checkASR(+b.getAttribute('data-asr'),b);return}
+ if((b=t.closest('[data-mksay]'))){say(b.getAttribute('data-mksay'),0.7);return}
+ if((b=t.closest('[data-mkdel]'))){var p=b.getAttribute('data-mkdel').split('|');if(S.marks[p[0]])delete S.marks[p[0]][p[1]];save();renderSpeak();return}
  if((b=t.closest('.w[data-tip]'))){showTip(b);return}
  hideTip();
 });
@@ -736,6 +846,8 @@ $('resetBtn').addEventListener('click',function(){
  S.vals={};S.frOn={};S.secOn={};S.crit={};
  initDefaults();save();renderBuild();updateMeta();renderCrit();toast('Présentation effacée');
 });
+$('asrOn').checked=!!S.asr;if(!SR){$('asrOn').disabled=true;$('asrOn').parentNode.querySelector('small').textContent='Non disponible sur ce navigateur (essaie Chrome ou Safari).'}
+$('asrOn').addEventListener('change',function(){S.asr=this.checked;save();renderSpeak()});
 $('accent').addEventListener('change',function(){S.accent=this.value;S.voice='';save();loadVoices()});
 $('voiceSel').addEventListener('change',function(){S.voice=this.value;save()});
 $('rate').addEventListener('input',function(){S.rate=+this.value;$('rateV').textContent=S.rate;save()});
@@ -757,7 +869,7 @@ paintImgs();
 renderBuild();renderBankTabs();updateMeta();renderCrit();
 if(synth){loadVoices();if(typeof synth.onvoiceschanged!=='undefined')synth.onvoiceschanged=loadVoices}
 var h0=(location.hash||'').slice(1);if(h0==='speak'||h0==='show')show(h0);
-window.__b2y={analyse:analyse,sentences:sentences};
+window.__b2y={analyse:analyse,sentences:sentences,cmp:compareASR};
 })();
 
 </script>
